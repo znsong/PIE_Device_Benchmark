@@ -1,0 +1,78 @@
+{
+  "project_name": "pie_rgb_device_benchmark",
+  "seed": 42,
+  "paths": {
+    "raw_root": "data/PIE_dataset",
+    "cache_root": "data/cache_fixedcrop_16x224",
+    "state_cache_root": "data/device_states",
+    "manifest": "data/cache_fixedcrop_16x224/manifest.csv",
+    "runs": "outputs"
+  },
+  "data": {
+    "observation_frames": 16,
+    "nominal_fps": 30,
+    "time_to_event_frames": [
+      30,
+      60
+    ],
+    "overlap": 0.6,
+    "image_size": 224,
+    "crop_enlarge_ratio": 1.5,
+    "train_sets": [
+      "set01",
+      "set02",
+      "set04"
+    ],
+    "validation_sets": [
+      "set05",
+      "set06"
+    ],
+    "test_sets": [
+      "set03"
+    ],
+    "train_horizontal_flip_probability": 0.5,
+    "train_brightness_jitter": 0.1,
+    "train_contrast_jitter": 0.1,
+    "cache_compressed": true
+  },
+  "model": {
+    "num_classes": 2,
+    "lstm_hidden": 256,
+    "lstm_layers": 1,
+    "dropout": 0.5,
+    "pretrained_2d": true,
+    "pretrained_3d": true
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size_static": 32,
+    "batch_size_device": 32,
+    "batch_size_lstm": 4,
+    "batch_size_3d": 4,
+    "num_workers": 8,
+    "learning_rate_static": 0.0003,
+    "learning_rate_device": 0.0003,
+    "learning_rate_lstm": 0.0003,
+    "learning_rate_3d": 0.0001,
+    "freeze_backbone_epochs": 5,
+    "finetune_scope_2d": "full",
+    "finetune_scope_3d": "full",
+    "backbone_lr_factor": 0.0333333333,
+    "freeze_batchnorm": true,
+    "label_smoothing": 0.05,
+    "weight_decay": 0.0005,
+    "gradient_clip_norm": 5,
+    "amp": true,
+    "selection_metric": "roc_auc",
+    "early_stop_patience": 8
+  },
+  "benchmark": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "latency_warmup": 30,
+    "latency_iterations": 200
+  }
+}
